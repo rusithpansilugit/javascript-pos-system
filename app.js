@@ -197,6 +197,7 @@ let cart = [];
 const addToCart = (id) => {
   console.log(id);
   cart.push(id);
+  renderCart();
   console.log("Added" + "  " + cart);
 
   cart.forEach((item) => {
@@ -214,12 +215,18 @@ const cartItems = document.getElementById("cart-items");
 
 const renderCart = () => {
   cartItems.innerHTML = "";
+
   cart.forEach((cartId) => {
     const item = product.find((p) => p.id === cartId);
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <span>${item.icon} ${item.name}</span>
+        <span>$${item.price.toFixed(2)}</span>
+      </div>
+    `;
   });
 };
-
-renderCart();
 
 function showProducts(items) {
   productGrid.innerHTML = "";
