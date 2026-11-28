@@ -201,6 +201,11 @@ const addToCart = (id) => {
 
   cart.forEach((item) => {
     console.log(item + " " + "added to the cart");
+
+    const findAddedProduct = product.find((item) => item.id === id);
+    if (findAddedProduct) {
+      console.log(findAddedProduct);
+    }
   });
 };
 
