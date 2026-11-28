@@ -228,6 +228,15 @@ const renderCart = () => {
   });
 };
 
+// clear added items in the cart
+const clearItems = document.getElementById("clear-cart");
+const clear = () => {
+  cart = [];
+  renderCart();
+};
+
+clearItems.addEventListener("click", clear);
+
 function showProducts(items) {
   productGrid.innerHTML = "";
 
