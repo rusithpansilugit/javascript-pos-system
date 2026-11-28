@@ -209,6 +209,18 @@ const addToCart = (id) => {
   });
 };
 
+// cart items
+const cartItems = document.getElementById("cart-items");
+
+const renderCart = () => {
+  cartItems.innerHTML = "";
+  cart.forEach((cartId) => {
+    const item = product.find((p) => p.id === cartId);
+  });
+};
+
+renderCart();
+
 function showProducts(items) {
   productGrid.innerHTML = "";
 
