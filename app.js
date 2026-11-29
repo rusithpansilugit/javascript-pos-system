@@ -215,6 +215,17 @@ const updateTotals = () => {
   const subtotalPrice = document.getElementById("subtotal-price");
   const taxPrice = document.getElementById("tax-price");
   const totalPrice = document.getElementById("total-price");
+
+  let subTotal = 0;
+
+  cart.forEach((cartId) => {
+    const item = product.find((p) => p.id === cartId);
+    subTotal += item.price;
+
+    
+  });
+  const tax = subTotal * 0.1
+  const total = subTotal + tax;
 };
 
 // cart items
