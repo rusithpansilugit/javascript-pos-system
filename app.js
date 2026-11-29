@@ -210,11 +210,17 @@ const addToCart = (id) => {
   });
 };
 
+// sub total, tax and total price section
+const subtotalPrice = document.getElementById("subtotal-price");
+const taxPrice = document.getElementById("tax-price");
+const totalPrice = document.getElementById("total-price");
 // cart items
 const cartItems = document.getElementById("cart-items");
 
 const renderCart = () => {
   cartItems.innerHTML = "";
+
+  let subTotal = 0;
 
   cart.forEach((cartId) => {
     const item = product.find((p) => p.id === cartId);
