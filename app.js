@@ -221,11 +221,13 @@ const updateTotals = () => {
   cart.forEach((cartId) => {
     const item = product.find((p) => p.id === cartId);
     subTotal += item.price;
-
-    
   });
-  const tax = subTotal * 0.1
+  const tax = subTotal * 0.1;
   const total = subTotal + tax;
+
+  subtotalPrice.textContent = `$${subTotal.toFixed(2)}`;
+  taxPrice.textContent = `$${tax.toFixed(2)}`;
+  totalPrice.textContent = `$${total.toFixed(2)}`;
 };
 
 // cart items
@@ -243,6 +245,7 @@ const renderCart = () => {
       </div>
     `;
   });
+  updateTotals();
 };
 
 // clear added items in the cart
