@@ -320,66 +320,7 @@ body {
   display: none;
 }
 
-.pos-container {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 20px;
-}
-
-.left-panel {
-  flex: 1;
-}
-
-.cart-section {
-  width: 350px;
-  padding: 25px;
-  margin: 0;
-  box-sizing: border-box;
-}
-
-.price-section {
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 20px;
-}
-
-.charge-section button {
-  width: 100%;
-  text-align: center;
-}
-
-.charge-section #cash-btn,
-.charge-section #card-btn {
-  width: 47%;
-  margin-left: 0;
-  text-align: center;
-}
-
-#payment-options {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.product-card .prod-icon,
-.product-card .prod-name,
-.product-card .prod-price {
-  transform: none;
-  left: auto;
-}
-
 @media (max-width: 900px) {
-  .pos-container {
-    flex-direction: column;
-    padding: 12px;
-  }
-
-  .left-panel,
-  .cart-section {
-    width: 100%;
-  }
-
   .top-bar {
     flex-direction: column;
     align-items: flex-start;
@@ -398,16 +339,34 @@ body {
     font-size: 14px;
   }
 
-  .product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-    padding: 12px 0;
+  .cart-section {
+    width: 90%;
+    padding: 25px;
+    box-sizing: border-box;
+  }
+
+  .price-section {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .charge-section button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .charge-section #cash-btn,
+  .charge-section #card-btn {
+    width: 45%;
+    margin-left: 0;
+    margin-top: 10px;
+    text-align: center;
   }
 
   .payment-complete-card {
     width: 85%;
-    max-width: 360px;
     padding: 20px;
+    box-sizing: border-box;
   }
 
   .payment-complete-card button {
@@ -419,6 +378,7 @@ body {
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+    padding: 10px;
   }
 
   .product-card .prod-icon {
