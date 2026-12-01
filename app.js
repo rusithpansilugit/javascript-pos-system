@@ -359,6 +359,7 @@ const paymentOptions = document.getElementById("payment-options");
 
 const handleChargetButton = () => {
   if (cart.length === 0) {
+    alert("Please add items to the cart before proceeding to payment.");
     return;
   }
 
@@ -390,3 +391,10 @@ const handleNewSale = () => {
 };
 
 newSaleButton.addEventListener("click", handleNewSale);
+
+// payment complete section (handle close button)
+const closeButton = document.getElementById("close-btn");
+const handleCloseButton = () => {
+  paymentCompleteCard.style.display = "none";
+};
+closeButton.addEventListener("click", handleCloseButton);
