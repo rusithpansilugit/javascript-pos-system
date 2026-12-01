@@ -297,3 +297,9 @@ body {
   background-color: rgb(34, 197, 34);
   transition: background-color 0.4s ease;
 }
+
+.payment-complete-card #payment-method-text {
+  color: gray;
+  text-align: center;
+  font-size: 12px;
+}

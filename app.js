@@ -363,16 +363,18 @@ const handleChargetButton = () => {
   }
 
   paymentOptions.innerHTML = `
-    <button id="cash-btn">💵 Cash</button>
-    <button id="card-btn">💳 Card</button>
+    <button id="cash-btn" onclick="showPaymentComplete('Cash')">💵 Cash</button>
+    <button id="card-btn" onclick="showPaymentComplete('Card')">💳 Card</button>
   `;
 };
 chargeButton.addEventListener("click", handleChargetButton);
 
 // payment complete section
 const paymentCompleteCard = document.getElementById("payment-complete-card");
+const paymentMethodText = document.getElementById("payment-method-text");
 
-const showPaymentComplete = () => {
+const showPaymentComplete = (method) => {
   paymentCompleteCard.style.display = "block";
+  paymentMethodText.textContent = `Paid with ${method}`;
   paymentOptions.innerHTML = "";
 };
