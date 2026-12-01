@@ -208,6 +208,8 @@ body {
 .charge-section #cash-btn {
   background-color: green;
   border-radius: 10px;
+  width: 20%;
+  margin-left: 10px;
 }
 
 .charge-section #cash-btn:hover {
@@ -218,6 +220,7 @@ body {
 .charge-section #card-btn {
   background-color: rgb(117, 128, 0);
   border-radius: 10px;
+  width: 20%;
 }
 
 .charge-section #card-btn:hover {
