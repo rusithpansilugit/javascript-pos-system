@@ -378,3 +378,15 @@ const showPaymentComplete = (method) => {
   paymentMethodText.textContent = `Paid with ${method}`;
   paymentOptions.innerHTML = "";
 };
+
+// new sale button
+
+const newSaleButton = document.getElementById("new-sale-btn");
+const handleNewSale = () => {
+  cart = [];
+  renderCart();
+  paymentOptions.innerHTML = "";
+  paymentCompleteCard.style.display = "none";
+};
+
+newSaleButton.addEventListener("click", handleNewSale);
