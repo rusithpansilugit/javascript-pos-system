@@ -256,3 +256,41 @@ body {
   color: white;
   font-size: 18px;
 }
+
+.payment-complete-card {
+  background-color: #201b4d7a;
+  width: 30%;
+  margin: 0 auto;
+  height: 20%;
+  padding: 30px;
+  font-size: 10px;
+  border: none;
+  border-radius: 15px;
+}
+
+.payment-complete-card img {
+  width: 8%;
+  display: block;
+  margin: 0 auto;
+}
+
+.payment-complete-card h2 {
+  color: white;
+  text-align: center;
+  border-bottom: 2px solid rgb(238, 241, 243);
+}
+
+.payment-complete-card button {
+  background-color: green;
+  color: white;
+  width: 30%;
+  height: 35px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.payment-complete-card button:hover {
+  background-color: rgb(34, 197, 34);
+  transition: background-color 0.4s ease;
+}
