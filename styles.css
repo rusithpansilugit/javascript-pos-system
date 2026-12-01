@@ -197,10 +197,31 @@ body {
   border-radius: 3px;
   cursor: pointer;
   text-align: start;
+  border-radius: 10px;
 }
 
 .charge-section button:hover {
   background-color: rgb(4, 64, 125);
+  transition: background-color 0.4s ease;
+}
+
+.charge-section #cash-btn {
+  background-color: green;
+  border-radius: 10px;
+}
+
+.charge-section #cash-btn:hover {
+  background-color: rgb(34, 197, 34);
+  transition: background-color 0.4s ease;
+}
+
+.charge-section #card-btn {
+  background-color: rgb(117, 128, 0);
+  border-radius: 10px;
+}
+
+.charge-section #card-btn:hover {
+  background-color: rgb(178, 191, 37);
   transition: background-color 0.4s ease;
 }
 

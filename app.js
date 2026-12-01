@@ -269,6 +269,7 @@ const clearItems = document.getElementById("clear-cart");
 const clear = () => {
   cart = [];
   renderCart();
+  paymentOptions.innerHTML = "";
 };
 
 clearItems.addEventListener("click", clear);
@@ -357,7 +358,13 @@ const chargeButton = document.getElementById("charge-btn");
 const paymentOptions = document.getElementById("payment-options");
 
 const handleChargetButton = () => {
-  chargeButton.innerHTML += `
-    <div class="charge-section">
+  if (cart.length === 0) {
+    return;
+  }
+
+  paymentOptions.innerHTML = `
+    <button id="cash-btn">💵 Cash</button>
+    <button id="card-btn">💳 Card</button>
   `;
 };
+chargeButton.addEventListener("click", handleChargetButton);
