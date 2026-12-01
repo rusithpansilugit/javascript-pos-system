@@ -195,19 +195,26 @@ let cart = [];
 
 // add product function
 const addToCart = (id) => {
-  console.log(id);
-  cart.push(id);
+  const existingItem = cart.find((item) => item.id === id);
+  if (existingItem) {
+    existingItem.qty += 1;
+  } else {
+    cart.push({ id: id, qty: 1 });
+  }
   renderCart();
-  console.log("Added" + "  " + cart);
+};
 
-  cart.forEach((item) => {
-    console.log(item + " " + "added to the cart");
+const changeQty = (id, change) => {
+  const existingItem = cart.find((item) => item.id === id);
+  if (!existingItem) return;
 
-    const findAddedProduct = product.find((item) => item.id === id);
-    if (findAddedProduct) {
-      console.log(findAddedProduct);
-    }
-  });
+  existingItem.qty += change;
+
+  if (existingItem.qty <= 0) {
+    cart = cart.filter((item) => item.id !== id);
+  }
+
+  renderCart();
 };
 
 // sub total, tax and total price section
@@ -218,10 +225,11 @@ const updateTotals = () => {
 
   let subTotal = 0;
 
-  cart.forEach((cartId) => {
-    const item = product.find((p) => p.id === cartId);
-    subTotal += item.price;
+  cart.forEach((cartItem) => {
+    const item = product.find((p) => p.id === cartItem.id);
+    subTotal += item.price * cartItem.qty;
   });
+
   const tax = subTotal * 0.1;
   const total = subTotal + tax;
 
@@ -232,19 +240,26 @@ const updateTotals = () => {
 
 // cart items
 const cartItems = document.getElementById("cart-items");
+
 const renderCart = () => {
   cartItems.innerHTML = "";
 
-  cart.forEach((cartId) => {
-    const item = product.find((p) => p.id === cartId);
+  cart.forEach((cartItem) => {
+    const item = product.find((p) => p.id === cartItem.id);
 
     cartItems.innerHTML += `
       <div class="cart-item">
         <span>${item.icon} ${item.name}</span>
-        <span>$${item.price.toFixed(2)}</span>
+        <div class="qty-controls">
+          <button onclick="changeQty(${item.id}, -1)">-</button>
+          <span>${cartItem.qty}</span>
+          <button onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+        <span>$${(item.price * cartItem.qty).toFixed(2)}</span>
       </div>
     `;
   });
+
   updateTotals();
 };
 
