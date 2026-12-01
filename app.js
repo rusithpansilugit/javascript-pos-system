@@ -368,3 +368,11 @@ const handleChargetButton = () => {
   `;
 };
 chargeButton.addEventListener("click", handleChargetButton);
+
+// payment complete section
+const paymentCompleteCard = document.getElementById("payment-complete-card");
+
+const showPaymentComplete = () => {
+  paymentCompleteCard.style.display = "block";
+  paymentOptions.innerHTML = "";
+};
