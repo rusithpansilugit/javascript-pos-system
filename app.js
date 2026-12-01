@@ -370,16 +370,6 @@ const handleChargetButton = () => {
 };
 chargeButton.addEventListener("click", handleChargetButton);
 
-// payment complete section
-const paymentCompleteCard = document.getElementById("payment-complete-card");
-const paymentMethodText = document.getElementById("payment-method-text");
-
-const showPaymentComplete = (method) => {
-  paymentCompleteCard.style.display = "block";
-  paymentMethodText.textContent = `Paid with ${method}`;
-  paymentOptions.innerHTML = "";
-};
-
 // new sale button
 
 const newSaleButton = document.getElementById("new-sale-btn");
@@ -398,3 +388,17 @@ const handleCloseButton = () => {
   paymentCompleteCard.style.display = "none";
 };
 closeButton.addEventListener("click", handleCloseButton);
+
+// payment complete section and final summary
+const paymentCompleteCard = document.getElementById("payment-complete-card");
+const paymentMethodText = document.getElementById("payment-method-text");
+const finalSummary = document.getElementById("final-summary");
+
+const showPaymentComplete = (method) => {
+  paymentCompleteCard.style.display = "block";
+  paymentMethodText.textContent = `Paid with ${method}`;
+  paymentOptions.innerHTML = "";
+
+  const priceSection = document.querySelector(".price-section");
+  finalSummary.innerHTML = cartItems.innerHTML + priceSection.innerHTML;
+};

@@ -264,7 +264,7 @@ body {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1000;
-  background-color: #635da07a;
+  background-color: #eeeef27a;
   padding: 30px;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -288,7 +288,7 @@ body {
   right: -10px;
 }
 .payment-complete-card h2 {
-  color: black;
+  color: white;
   text-align: center;
   border-bottom: 2px solid rgb(238, 241, 243);
 }
@@ -311,7 +311,11 @@ body {
 }
 
 .payment-complete-card #payment-method-text {
-  color: black;
+  color: white;
   text-align: center;
   font-size: 15px;
+}
+
+.final-summary .qty-controls button {
+  display: none;
 }
