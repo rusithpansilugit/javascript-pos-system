@@ -204,6 +204,7 @@ const addToCart = (id) => {
   renderCart();
 };
 
+// change quantity function
 const changeQty = (id, change) => {
   const existingItem = cart.find((item) => item.id === id);
   if (!existingItem) return;
@@ -350,3 +351,13 @@ searchProduct.addEventListener("input", (e) => {
   });
   showProducts(filterProducts);
 });
+
+// charge section
+const chargeButton = document.getElementById("charge-btn");
+const paymentOptions = document.getElementById("payment-options");
+
+const handleChargetButton = () => {
+  chargeButton.innerHTML += `
+    <div class="charge-section">
+  `;
+};
